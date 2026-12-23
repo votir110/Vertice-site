@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VÉRTICE | Roupas essenciais</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--cinza:#eceded;--texto:#5c5e61;--linha:#d5d6d8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 16px/1.6 Archivo,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:inherit;text-decoration:none}
+.w{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--linha);z-index:5}
+header .w{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-weight:900;font-stretch:125%;font-size:1.35rem;letter-spacing:.08em}
+nav{display:flex;gap:28px}
+#menu{display:none}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);border:1px solid var(--fg);padding:13px 22px;font:600 .95rem Archivo,Arial,sans-serif;cursor:pointer;text-align:center}
+.btn:hover{opacity:.8}
+.alt{background:transparent;color:var(--fg)}
+:focus-visible{outline:3px solid #888;outline-offset:2px}
+.hero{background:#000;color:#fff;overflow:hidden;position:relative;padding:12vh 0 24vh}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:22vh;background:var(--bg);clip-path:polygon(0 100%,68% 0,100% 100%)}
+h1{font-size:clamp(3.4rem,15vw,12rem);line-height:.9;font-stretch:62%;font-weight:900;text-transform:uppercase}
+.hero p{max-width:440px;margin:24px 0;color:#bbb}
+.hero .btn{background:#fff;color:#000;border-color:#fff}
+section{padding:72px 0}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-stretch:75%;line-height:1.1;margin-bottom:24px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filtros button{padding:8px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:36px 20px}
+.card{display:flex;flex-direction:column;gap:8px}
+.foto{background:var(--cinza);border:0;width:100%;aspect-ratio:4/5;cursor:zoom-in;display:grid;place-items:center}
+.foto svg{width:78%}
+.foto img{width:100%;height:100%;object-fit:cover}
+.linha{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.card p{color:var(--texto);font-size:.92rem;flex:1}
+select,input,textarea{width:100%;padding:11px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--linha)}
+.sobre{background:var(--cinza)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.duas p{margin-bottom:14px}
+form{display:grid;gap:12px}
+dialog{margin:auto;width:min(440px,92%);border:1px solid var(--linha);background:var(--bg);color:var(--fg);padding:20px}
+dialog::backdrop{background:#000a}
+dialog .foto{cursor:default;margin:12px 0}
+footer{background:#000;color:#fff;padding:40px 0 90px;font-size:.9rem}
+.zap{position:fixed;right:16px;bottom:16px;z-index:6;border-color:#888;border-radius:40px}
+@media(max-width:720px){
+#menu{display:block;padding:7px 14px}
+nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;padding:20px 4%;border-bottom:1px solid var(--linha)}
+nav.aberto{display:flex}
+.duas{grid-template-columns:1fr}
+section{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a href="#inicio" class="logo">VÉRTICE</a>
+<button id="menu" class="btn alt" aria-expanded="false">Menu</button>
+<nav><a href="#catalogo">Catálogo</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="w">
+<h1>Vista o<br>essencial</h1>
+<p>Peças em preto, branco e cinza, com cortes precisos para usar todos os dias e combinar entre si.</p>
+<a href="#catalogo" class="btn">Ver a coleção</a>
+</div></div>
+
+<section id="catalogo"><div class="w">
+<h2>Catálogo</h2>
+<div class="filtros" id="filtros"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="sobre" class="sobre"><div class="w duas">
+<h2>Menos peças, mais combinações.</h2>
+<div>
+<p>A VÉRTICE nasceu de uma ideia simples: um guarda-roupa funciona melhor quando tudo conversa entre si.</p>
+<p>Por isso trabalhamos com uma paleta curta, modelagens limpas e tecidos escolhidos para durar.</p>
+<p>Atendemos pelo WhatsApp para ajudar com tamanho, caimento e entrega.</p>
+</div>
+</div></section>
+
+<section id="contato"><div class="w duas">
+<div>
+<h2>Fale com a gente</h2>
+<p>Segunda a sábado, das 9h às 18h</p>
+<p><a href="mailto:contato@vertice.example"><u>contato@vertice.example</u></a></p>
+<p>Loja online, com envio para todo o Brasil</p>
+</div>
+<form id="form">
+<input id="nome" placeholder="Seu nome" aria-label="Seu nome" required>
+<textarea id="msg" rows="4" placeholder="Sua mensagem" aria-label="Sua mensagem" required></textarea>
+<button class="btn">Enviar pelo WhatsApp</button>
+</form>
+</div></section>
+</main>
+
+<footer><div class="w">
+<p class="logo">VÉRTICE</p>
+<p>Loja fictícia criada para demonstração. © 2026</p>
+<p><a href="#inicio"><u>Voltar ao topo</u></a></p>
+</div></footer>
+
+<a class="btn zap" id="zap" target="_blank" rel="noopener">WhatsApp</a>
+<dialog id="modal" aria-label="Detalhes do produto"></dialog>
+
+<script>
+// CONFIGURAÇÃO: coloque seu número com país e DDD, só dígitos (ex.: 55 + DDD + número).
+// Vazio: o WhatsApp abre com a mensagem pronta e você escolhe o contato.
+const WHATSAPP = "";
+const link = texto => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+const $ = s => document.querySelector(s);
+
+// Ilustrações dos produtos. Para usar uma foto real, adicione img:"fotos/nome.jpg" ao produto.
+const formas = {
+  camiseta:"M65 35L30 55L15 100L45 112L55 92V210H145V92L155 112L185 100L170 55L135 35Q100 60 65 35Z",
+  moletom:"M70 45Q65 8 100 8T130 45L165 65L188 180L160 185L145 105V210H55V105L40 185L12 180L35 65Z",
+  calca:"M62 20H138L156 225H115L100 85L85 225H44Z",
+  jaqueta:"M68 30L35 48L12 180L42 185L55 105V205H97V60L103 60V205H145V105L158 185L188 180L165 48L132 30L100 58Z",
+  bone:"M35 135Q35 60 105 60T165 135L195 150Q150 165 120 140Q75 125 35 135Z",
+  bolsa:"M72 90Q72 35 100 35T128 90H118Q118 47 100 47T82 90ZM40 85H160L172 200H28Z"
+};
+
+const P = [
+ ["Camiseta Base","Camisetas",89.9,"camiseta","#111","Algodão encorpado, gola reforçada e corte reto.","P M G GG"],
+ ["Camiseta Ampla Giz","Camisetas",99.9,"camiseta","#fff","Modelagem oversized em malha branca e macia.","P M G GG"],
+ ["Moletom Cume","Moletons",229.9,"moletom","#8b8d90","Capuz duplo e interior flanelado em cinza mescla.","P M G GG"],
+ ["Calça Eixo","Calças",199.9,"calca","#222","Alfaiataria leve, com caimento reto.","38 40 42 44"],
+ ["Calça Trilho","Calças",179.9,"calca","#777a7d","Sarja resistente com um toque de elastano.","38 40 42 44"],
+ ["Jaqueta Aresta","Jaquetas",349.9,"jaqueta","#0a0a0a","Corta-vento com zíper frontal e gola estruturada.","P M G GG"],
+ ["Boné Ângulo","Acessórios",79.9,"bone","#111","Aba curva e ajuste traseiro.","Único"],
+ ["Bolsa Plano","Acessórios",129.9,"bolsa","#333","Lona firme com espaço para o essencial do dia.","Único"]
+].map(([nome,cat,preco,forma,cor,desc,tam]) => ({nome,cat,preco,forma,cor,desc,tam:tam.split(" ")}));
+
+const reais = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const foto = p => p.img ? `<img src="${p.img}" alt="${p.nome}">` :
+  `<svg viewBox="0 0 200 240" role="img" aria-label="Ilustração: ${p.nome}"><path d="${formas[p.forma]}" fill="${p.cor}" stroke="#555" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+const comprar = (p,tam) => window.open(link(`Olá! Quero comprar: ${p.nome}, tamanho ${tam}, ${reais(p.preco)}.`),"_blank","noopener");
+
+function mostrar(cat){
+  $("#grid").innerHTML = P.map((p,i) => cat!=="Todos" && p.cat!==cat ? "" : `
+  <article class="card">
+    <button class="foto" data-ver="${i}" aria-label="Ver detalhes: ${p.nome}">${foto(p)}</button>
+    <div class="linha"><h3>${p.nome}</h3><span>${reais(p.preco)}</span></div>
+    <p>${p.desc}</p>
+    <select id="t${i}" aria-label="Tamanho de ${p.nome}">${p.tam.map(t=>`<option>${t}</option>`).join("")}</select>
+    <button class="btn" data-comprar="${i}">Comprar pelo WhatsApp</button>
+  </article>`).join("");
+  document.querySelectorAll("#filtros button").forEach(b=>{
+    b.classList.toggle("alt", b.textContent!==cat);
+    b.setAttribute("aria-pressed", b.textContent===cat);
+  });
+}
+
+$("#filtros").innerHTML = ["Todos",...new Set(P.map(p=>p.cat))].map(c=>`<button class="btn">${c}</button>`).join("");
+$("#filtros").onclick = e => { if(e.target.tagName==="BUTTON") mostrar(e.target.textContent); };
+
+$("#grid").onclick = e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.comprar){ const i=b.dataset.comprar; comprar(P[i], $("#t"+i).value); }
+  if(b.dataset.ver){
+    const i=b.dataset.ver, p=P[i];
+    $("#modal").innerHTML = `<form method="dialog"><button class="btn alt">Fechar</button></form>
+      <div class="foto">${foto(p)}</div><h3>${p.nome}, ${reais(p.preco)}</h3>
+      <p>${p.desc} Categoria: ${p.cat}. Tamanhos: ${p.tam.join(", ")}.</p>
+      <p>Tamanho selecionado: ${$("#t"+i).value}</p>
+      <button class="btn" id="mc">Comprar pelo WhatsApp</button>`;
+    $("#mc").onclick = () => comprar(p, $("#t"+i).value);
+    $("#modal").showModal();
+  }
+};
+
+const nav = $("nav"), menu = $("#menu");
+const abrir = v => { nav.classList.toggle("aberto",v); menu.setAttribute("aria-expanded",v); menu.textContent = v?"Fechar":"Menu"; };
+menu.onclick = () => abrir(!nav.classList.contains("aberto"));
+nav.onclick = () => abrir(false);
+
+$("#zap").href = link("Olá! Vim pelo site da VÉRTICE.");
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  window.open(link(`Olá! Meu nome é ${$("#nome").value}. ${$("#msg").value}`),"_blank","noopener");
+};
+mostrar("Todos");
+</script>
+</body>
+</html>
